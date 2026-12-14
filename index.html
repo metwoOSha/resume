@@ -311,6 +311,19 @@
     border-radius: 3px;
   }
 
+  .test-login {
+    margin-left: auto;
+    font-size: 9.5px;
+    color: #64748b;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  .test-login b {
+    color: #4f46e5;
+    font-weight: 600;
+  }
+
   .project-desc {
     font-size: 11px;
     color: #475569;
@@ -429,6 +442,7 @@
         <span class="chip">REST API</span>
         <span class="chip">Socket.io</span>
         <span class="chip">Redis</span>
+        <span class="chip">BullMQ</span>
         <span class="chip accent">Zod</span>
         <span class="chip accent">JWT</span>
       </div>
@@ -487,6 +501,51 @@
 
       <div class="project-item">
         <div class="project-header">
+          <span class="project-name">Ticketember — Cinema Booking</span>
+          <div class="project-links">
+            <a href="https://github.com/metwoOSha/TicketEmber_FE">FE</a>
+            <a href="https://github.com/metwoOSha/TicketEmber_BE">BE</a>
+            <a href="https://ticketember.vercel.app">Page</a>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">NestJS</span>
+          <span class="stack-tag">Prisma</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">Redis</span>
+          <span class="stack-tag">BullMQ</span>
+          <span class="stack-tag">Next.js</span>
+          <span class="stack-tag">TanStack Query</span>
+        </div>
+        <div class="project-desc">
+          Cinema booking site with an admin CRM. Seats are held for 15 minutes and sold once even under a race, proven by a parallel-request e2e test. BullMQ expires holds, emails QR tickets and builds the schedule from TMDB; payment webhooks are HMAC-verified.
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">FakePay — Payment Provider</span>
+          <div class="project-links">
+            <a href="https://github.com/metwoOSha/FakePay">Repo</a>
+            <a href="https://fakepay-dev.vercel.app/docs">Docs</a>
+            <a href="https://fakepay-dev.vercel.app">Page</a>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">NestJS</span>
+          <span class="stack-tag">Prisma</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Vite</span>
+          <span class="stack-tag">MDX</span>
+        </div>
+        <div class="project-desc">
+          Stripe-like fake provider for demos: API keys, hosted checkout, refunds, idempotency and signed webhooks with retries through a transactional outbox (FOR UPDATE SKIP LOCKED). A dashboard per project and docs with an API reference in 8 languages.
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-header">
           <span class="project-name">Squisher — Link Shortener</span>
           <div class="project-links">
             <a href="https://github.com/metwoOSha/Squisher_FE">FE</a>
@@ -501,12 +560,10 @@
           <span class="stack-tag">NestJS</span>
           <span class="stack-tag">Prisma</span>
           <span class="stack-tag">PostgreSQL</span>
+          <span class="test-login">Test login <b>demo@squisher.com</b> / <b>Demo1234</b></span>
         </div>
         <div class="project-desc">
           URL shortener with click tracking, built so an account is optional: a guest owns links through an anonId cookie and keeps them after registering. Auth is cookie-only — httpOnly JWT from NestJS, no token in client JS.
-        </div>
-        <div style="margin-top:6px;font-size:10.5px;background:#1e293b;border:0.5px solid #334155;border-radius:4px;padding:4px 9px;color:#64748b;">
-          Login to test account: email <span style="color:#c7d2fe;font-weight:600;">demo@squisher.com</span>&nbsp;&nbsp;password <span style="color:#c7d2fe;font-weight:600;">Demo1234</span>
         </div>
       </div>
       <div class="project-item">
@@ -520,18 +577,14 @@
         </div>
         <div class="project-stack">
           <span class="stack-tag">Next.js</span>
-          <span class="stack-tag">TypeScript</span>
           <span class="stack-tag">Socket.io</span>
           <span class="stack-tag">Redis Pub/Sub</span>
-          <span class="stack-tag">TanStack Query</span>
           <span class="stack-tag">Express</span>
           <span class="stack-tag">PostgreSQL</span>
+          <span class="test-login">Test login <b>test.acc@test.com</b> / <b>12345678</b></span>
         </div>
         <div class="project-desc">
-          Real-time chat with public rooms on Socket.io and Redis Pub/Sub for message fan-out across server instances. History is paginated with TanStack Query and stays in sync with live socket events; JWT auth over httpOnly cookies. Backend: Express, Zod-validated REST, Swagger, Docker Compose.
-        </div>
-        <div style="margin-top:8px;font-size:10.5px;background:#1e293b;border:0.5px solid #334155;border-radius:4px;padding:5px 9px;color:#64748b;">
-          Login to test account: email <span style="color:#c7d2fe;font-weight:600;">test.acc@test.com</span>&nbsp;&nbsp;password <span style="color:#c7d2fe;font-weight:600;">12345678</span>
+          Real-time chat rooms on Socket.io with Redis Pub/Sub fan-out across server instances. History is paginated with TanStack Query and kept in sync with live socket events; JWT in httpOnly cookies.
         </div>
       </div>
 
@@ -550,35 +603,13 @@
           <span class="stack-tag">PostgreSQL</span>
           <span class="stack-tag">Next.js</span>
           <span class="stack-tag">Gemini API</span>
+          <span class="test-login">Test login <b>demo@mediflow.com</b> / <b>Demo1234</b></span>
         </div>
         <div class="project-desc">
           Doctor and appointment management built end-to-end from schema to UI. Slots are generated per-doctor from working hours and existing bookings, with filter and search state kept in the URL. A Gemini API pipeline seeds demo data.
         </div>
-        <div style="margin-top:8px;font-size:10.5px;background:#1e293b;border:0.5px solid #334155;border-radius:4px;padding:5px 9px;color:#64748b;">
-          Login to test account: email <span style="color:#c7d2fe;font-weight:600;">demo@mediflow.com</span>&nbsp;&nbsp;password <span style="color:#c7d2fe;font-weight:600;">Demo1234</span>
-        </div>
       </div>
 
-      <div class="project-item">
-        <div class="project-header">
-          <span class="project-name">WarmHeart 2.0 — E-commerce</span>
-          <div class="project-links">
-            <a href="https://github.com/metwoOSha/WarmHeart_FE">FE</a>
-            <a href="https://github.com/metwoOSha/WarmHeart_BE">BE</a>
-            <a href="https://warm-heart.vercel.app/">Page</a>
-          </div>
-        </div>
-        <div class="project-stack">
-          <span class="stack-tag">Next.js</span>
-          <span class="stack-tag">React</span>
-          <span class="stack-tag">Prisma</span>
-          <span class="stack-tag">PostgreSQL</span>
-          <span class="stack-tag">Neon.tech</span>
-        </div>
-        <div class="project-desc">
-          E-commerce storefront with JWT auth, a persistent server-synced cart, and paginated, filterable listings. MVC backend (Express + Prisma) over a normalized PostgreSQL schema on Neon.
-        </div>
-      </div>
     </section>
 
     <!-- EDUCATION -->
